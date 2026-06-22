@@ -1,0 +1,62 @@
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.body {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+.callout {
+  padding: 0.75rem;
+  background: var(--color-warning-bg);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+}
+
+.toggle {
+  background: none;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  background: var(--color-primary-bg);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.math {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9375rem;
+}
+
+.mathValues {
+  margin-bottom: 0.75rem;
+}
+
+.mathValues p {
+  margin: 0.25rem 0;
+}
+
+.formulaNote {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  margin-top: 0.5rem;
+}

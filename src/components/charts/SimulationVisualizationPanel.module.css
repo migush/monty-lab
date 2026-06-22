@@ -1,0 +1,21 @@
+.panel {
+  margin-bottom: 1rem;
+}
+
+.vizArea {
+  min-height: 120px;
+}
+
+.gridPair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.unavailable {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-muted);
+  background: var(--color-bg);
+  border-radius: var(--radius);
+}

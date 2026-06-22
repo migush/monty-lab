@@ -1,0 +1,158 @@
+---
+description: Specification-driven development rules for the Monty Hall browser simulation
+alwaysApply: true
+---
+
+# Cursor Rules: Monty Hall Browser Simulation
+
+You are building a browser-only educational Monty Hall simulation.
+
+## Non-negotiable architectural constraints
+
+The app must work entirely in the browser.
+
+You must not add:
+
+- Backend services
+- Database
+- Server-side API
+- Authentication
+- User accounts
+- Server-side persistence
+- Server-side simulation
+- Server-side analytics
+- Remote tracking
+
+Allowed persistence/storage:
+
+- In-memory browser state
+- `localStorage` for lightweight preferences only
+- `sessionStorage` if useful
+- URL query parameters for shareable configurations
+- User-initiated JSON or CSV export/download
+
+Allowed deployment model:
+
+- Static web app
+- Static hosting on Vercel, Netlify, GitHub Pages, Cloudflare Pages, or equivalent
+
+## Required development style
+
+Use specification-based development.
+
+Before implementing, read the relevant files under:
+
+- `specs/`
+- `docs/education/`
+- `docs/ux/`
+- `tasks/`
+
+When adding or changing behaviour:
+
+1. Identify the relevant requirement.
+2. Implement the smallest coherent increment.
+3. Add or update tests.
+4. Keep game logic separate from UI.
+5. Keep probability formulas in pure functions.
+6. Keep simulation deterministic when a seed is provided.
+7. Preserve accessibility.
+8. Do not weaken browser-only constraints.
+
+## Preferred stack
+
+Use:
+
+- TypeScript
+- React
+- Vite
+- Vitest
+- Playwright
+- CSS Modules, plain CSS, or Tailwind
+
+A different frontend framework is acceptable only if the browser-only and testability constraints remain satisfied.
+
+## Domain correctness rules
+
+The host must:
+
+- Know where the cars and goats are
+- Never open the player’s chosen door
+- Never reveal a car
+- Reveal only goat doors
+- Follow the configured reveal count
+- Use a fair/random host policy by default among valid goat doors
+
+Default classic configuration:
+
+```text
+D = 3 total doors
+C = 1 car
+G = 2 goats
+R = 1 revealed goat door
+```
+
+Validation constraints:
+
+```text
+D = C + G
+C >= 1
+G >= 1
+R >= 0
+R <= G - 1
+```
+
+Stay probability:
+
+```text
+P(stay wins) = C / D
+```
+
+Switch probability, when switching uniformly to one of the remaining unopened, unchosen doors:
+
+```text
+P(switch wins) = C(D - 1) / [D(D - 1 - R)]
+```
+
+## UX rules
+
+The app must be educational, visual, and beginner-friendly.
+
+Use:
+
+- Plain language before formulas
+- Progressive disclosure
+- Visual explanations
+- Immediate feedback
+- Mobile-first responsive design
+- Clear state transitions
+- Reduced motion support
+- Keyboard support
+- Screen-reader support
+
+Avoid:
+
+- Explaining only with formulas
+- Hiding important controls
+- Overloading beginners with advanced settings
+- Treating a single win/loss as proof of a strategy
+- Using colour as the only information channel
+
+## Testing rules
+
+Add tests for:
+
+- Configuration validation
+- Prize placement
+- Host reveal correctness
+- Stay/switch outcome resolution
+- Probability formulas
+- Simulation convergence on large samples
+- Seeded deterministic simulations
+- Accessibility-critical flows
+
+Classic Monty Hall expected long-run results:
+
+```text
+Stay ≈ 1/3
+Switch ≈ 2/3
+```

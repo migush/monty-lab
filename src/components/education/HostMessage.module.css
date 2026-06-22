@@ -1,0 +1,7 @@
+.message {
+  padding: 1rem;
+  background: var(--color-primary-bg);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}

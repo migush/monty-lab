@@ -1,0 +1,71 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: default;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.door.clickable {
+  cursor: pointer;
+}
+
+.door.clickable:hover {
+  border-color: var(--color-primary);
+}
+
+.door.clickable:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.state_selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-bg);
+}
+
+.state_revealed {
+  border-color: var(--color-muted);
+  opacity: 0.75;
+}
+
+.state_final {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.number {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.status {
+  font-size: 1.75rem;
+  margin: 0.25rem 0;
+}
+
+.stateText {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    transition: none;
+  }
+}

@@ -1,0 +1,37 @@
+.display {
+  margin: 0.75rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.display :global(.katex) {
+  font-size: 1.15em;
+}
+
+.inline :global(.katex) {
+  font-size: 1em;
+}
+
+/* KaTeX colour harmonisation with app theme */
+.display :global(.katex),
+.inline :global(.katex) {
+  color: var(--color-text);
+}
+
+.display :global(.katex-display) {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .display {
+    padding: 0.75rem;
+  }
+
+  .display :global(.katex) {
+    font-size: 1em;
+  }
+}

@@ -1,0 +1,52 @@
+.wrapper {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.table th {
+  background: var(--color-bg);
+}
+
+.gridFigure {
+  margin: 1rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  max-width: 280px;
+}
+
+.win,
+.loss {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.win {
+  background: var(--color-success);
+}
+
+.loss {
+  background: var(--color-border);
+}

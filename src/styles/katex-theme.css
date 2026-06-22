@@ -1,0 +1,14 @@
+/* Supplemental KaTeX theming for light/dark app modes */
+
+.math-block .katex .mord.text,
+.math-block .katex .mord.textit {
+  color: var(--color-text);
+}
+
+[data-theme='dark'] .math-block .katex {
+  color: var(--color-text);
+}
+
+[data-theme='dark'] .katex .frac-line {
+  border-bottom-color: var(--color-text);
+}

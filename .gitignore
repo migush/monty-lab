@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+dist/
+
+# Build
+*.tsbuildinfo
+
+# Test
+test-results/
+playwright-report/
+blob-report/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Env
+.env
+.env.*
