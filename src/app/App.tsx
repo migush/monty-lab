@@ -6,9 +6,11 @@ import { PlayPage } from './pages/PlayPage';
 import { SimulationPage } from './pages/SimulationPage';
 import { LearnPage } from './pages/LearnPage';
 
+import { detectRouterBasename } from './router-basename';
+
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={detectRouterBasename()}>
       <SkipLink />
       <AppShell>
         <Routes>
